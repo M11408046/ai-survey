@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成式 AI 對話使用經驗調查</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 30% 20px; color: #333; }
+  h2 { font-size: 22px; }
+  p { font-size: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h2>生成式 AI 對話使用經驗調查</h2>
+<p id="msg">正在為您準備問卷，請稍候…</p>
+
+<script>
+  // ===== 只需要改這裡 =====
+  const API = 'https://script.google.com/macros/s/AKfycbwKVXXw_N3mrPrxlxIZfr0gieKEjov_gc03ger9Wj3YiFszsSpyPHMdCyuK_0m92JxG/exec?mode=json';
+  const BACKUP = [
+    'https://docs.google.com/forms/d/e/1FAIpQLSfP8a3wcJtcz3CxnmHkPj7qSWZ1VNjphqNpCd0HlkXDzQVz0w/viewform?usp=header',
+    'https://docs.google.com/forms/d/e/1FAIpQLScBy_Gz46XhgAc5asp2NcfD-GNNNGfBr6X3ikWRUkl2JEu_Tw/viewform?usp=header',
+    'https://docs.google.com/forms/d/e/1FAIpQLSe7ui-HED5zmqhwbXs_8sHLEjnJ3epvszAfaom7nGLIJBJl-g/viewform?usp=header',
+    'https://docs.google.com/forms/d/e/1FAIpQLSclbymVQN7vwyz_MBAcmcvRdH7q_ZysnHza7UAd6YH4jQXc-g/viewform?usp=header'
+  ];
+  // ========================
+
+  function go(url) { window.location.replace(url); }
+  function backup() { go(BACKUP[Math.floor(Math.random() * BACKUP.length)]); }
+
+  const timer = setTimeout(backup, 10000); // 10 秒沒回應就用備案
+
+  fetch(API)
+    .then(r => r.json())
+    .then(d => {
+      clearTimeout(timer);
+      if (d.url) {
+        go(d.url);
+      } else {
+        document.getElementById('msg').textContent = '本問卷已收集完畢，感謝您的參與！';
+      }
+    })
+    .catch(() => { clearTimeout(timer); backup(); });
+</script>
+</body>
+</html>
